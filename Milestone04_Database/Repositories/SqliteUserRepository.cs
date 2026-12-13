@@ -33,5 +33,15 @@ namespace Milestone04_Database.Repositories
                 "SELECT Id, Username, PasswordHash, PasswordSalt FROM Users WHERE Username = @Username",
                 new { Username = username });
         }
+
+        // Inserts a new user. RETURNING Id gives back the id that SQLite created.
+        public User Add(User user)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            user.Id = connection.QuerySingle<int>(
+                "INSERT INTO Users (Username, PasswordHash, PasswordSalt) VALUES (@Username, @PasswordHash, @PasswordSalt) RETURNING Id",
+                user);
+            return user;
+        }
     }
 }
