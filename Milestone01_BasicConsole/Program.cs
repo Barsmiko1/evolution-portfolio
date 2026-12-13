@@ -125,5 +125,20 @@ namespace Milestone01_BasicConsole
             SaveToFile();
             Console.WriteLine("Expense added.");
         }
+
+        // Shows all expenses.
+        static void ListExpenses()
+        {
+            if (expenses.Count == 0)
+            {
+                Console.WriteLine("There are no expenses yet.");
+                return;
+            }
+
+            for (int i = 0; i < expenses.Count; i++)
+            {
+                PrintExpense(expenses[i]);
+            }
+        }
     }
 }
