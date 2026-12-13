@@ -115,5 +115,22 @@ namespace Milestone03_LayeredConsole.Services
             expense.Date = date;
             return expenseRepository.Add(expense);
         }
+
+        // Changes an expense of the current user. Returns false if it is not found.
+        public bool UpdateExpense(int id, string title, decimal amount, int categoryId, DateTime date)
+        {
+            Expense? expense = GetMyExpense(id);
+            if (expense == null)
+            {
+                return false;
+            }
+            Validate(title, amount, categoryId, date);
+
+            expense.Title = title.Trim();
+            expense.Amount = amount;
+            expense.CategoryId = categoryId;
+            expense.Date = date;
+            return expenseRepository.Update(expense);
+        }
     }
 }
