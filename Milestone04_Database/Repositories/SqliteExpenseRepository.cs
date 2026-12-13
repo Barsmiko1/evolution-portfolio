@@ -60,5 +60,17 @@ namespace Milestone04_Database.Repositories
                 "SELECT " + Columns + " FROM Expenses WHERE Id = @Id",
                 new { Id = id });
         }
+
+        // Inserts a new expense and reads back its new id.
+        public Expense Add(Expense expense)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            expense.Id = connection.QuerySingle<int>(
+                @"INSERT INTO Expenses (UserId, CategoryId, Title, Amount, Date)
+                  VALUES (@UserId, @CategoryId, @Title, @Amount, @Date)
+                  RETURNING Id",
+                expense);
+            return expense;
+        }
     }
 }
