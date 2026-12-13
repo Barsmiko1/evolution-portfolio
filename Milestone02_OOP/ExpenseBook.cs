@@ -31,5 +31,15 @@ namespace Milestone02_OOP
                 Save();
             }
         }
+
+        // Saves everything to the JSON file.
+        private void Save()
+        {
+            ExpenseData data = new ExpenseData();
+            data.Expenses = expenses;
+            data.Categories = categories;
+            data.NextExpenseId = nextExpenseId;
+            storage.Save(data);
+        }
     }
 }
