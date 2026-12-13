@@ -20,5 +20,23 @@ namespace Milestone02_OOP.Models
             Id = id;
             Update(title, amount, categoryId, date);
         }
+
+        // Changes the expense. Wrong values are not accepted.
+        public void Update(string title, decimal amount, int categoryId, DateTime date)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                throw new ArgumentException("Title can not be empty.");
+            }
+            if (amount <= 0)
+            {
+                throw new ArgumentException("Amount must be bigger than 0.");
+            }
+
+            Title = title.Trim();
+            Amount = amount;
+            CategoryId = categoryId;
+            Date = date;
+        }
     }
 }
