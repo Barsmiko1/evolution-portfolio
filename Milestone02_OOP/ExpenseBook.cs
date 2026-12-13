@@ -81,5 +81,32 @@ namespace Milestone02_OOP
         {
             return new List<Expense>(expenses);
         }
+
+        // Finds one expense by id. Returns null if it does not exist.
+        public Expense? FindExpenseById(int id)
+        {
+            foreach (Expense expense in expenses)
+            {
+                if (expense.Id == id)
+                {
+                    return expense;
+                }
+            }
+            return null;
+        }
+
+        // Finds expenses whose title contains the text (big and small letters do not matter).
+        public List<Expense> FindExpenses(string text)
+        {
+            List<Expense> result = new List<Expense>();
+            foreach (Expense expense in expenses)
+            {
+                if (expense.Title.ToLower().Contains(text.ToLower()))
+                {
+                    result.Add(expense);
+                }
+            }
+            return result;
+        }
     }
 }
