@@ -52,5 +52,30 @@ namespace Milestone03_LayeredConsole.Presentation
                 Console.WriteLine("Error: " + ex.Message);
             }
         }
+
+        // Prints a list of expenses.
+        private void PrintList(List<Expense> expenses)
+        {
+            if (expenses.Count == 0)
+            {
+                Console.WriteLine("No expenses.");
+            }
+            foreach (Expense expense in expenses)
+            {
+                Console.WriteLine(expense.Id + ". " + expense.Date.ToString("yyyy-MM-dd") + "  " + expense.Title + "  "
+                    + expense.Amount.ToString("0.00", CultureInfo.InvariantCulture) + " EUR  ("
+                    + expenseService.GetCategoryName(expense.CategoryId) + ")");
+            }
+        }
+
+        // Shows the categories and asks the user to choose one.
+        private int ChooseCategory()
+        {
+            foreach (Category category in expenseService.GetCategories())
+            {
+                Console.WriteLine("   " + category.Id + ". " + category.Name);
+            }
+            return ConsoleInput.ReadInt("Category number: ");
+        }
     }
 }
