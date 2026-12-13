@@ -17,5 +17,15 @@ namespace Milestone03_LayeredConsole.Services
             this.categoryRepository = categoryRepository;
             this.userService = userService;
         }
+
+        // Returns the id of the logged in user. Nobody can work with expenses without logging in.
+        private int GetCurrentUserId()
+        {
+            if (userService.CurrentUser == null)
+            {
+                throw new ValidationException("Please log in first.");
+            }
+            return userService.CurrentUser.Id;
+        }
     }
 }
