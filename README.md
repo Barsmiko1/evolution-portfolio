@@ -1,5 +1,7 @@
 # Expense Tracker – Evolution Portfolio
 
+**GitHub repository:** https://github.com/Barsmiko1/evolution-portfolio
+
 ## Project idea
 
 **Expense Tracker** is a program that helps a person write down the money they spend.
