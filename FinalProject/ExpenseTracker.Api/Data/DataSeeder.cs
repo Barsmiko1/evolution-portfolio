@@ -37,5 +37,19 @@ namespace ExpenseTracker.Api.Data
             user.CreatedAt = new DateTime(2026, 11, 1, 9, 0, 0, DateTimeKind.Utc);
             return user;
         }
+
+        // Makes one expense. Category ids: 1 Food, 2 Transport, 3 Bills, 4 Fun, 5 Health, 6 Other.
+        private static Expense NewExpense(User user, string title, decimal amount, int categoryId, int month, int day, string? note)
+        {
+            Expense expense = new Expense();
+            expense.UserId = user.Id;
+            expense.Title = title;
+            expense.Amount = amount;
+            expense.CategoryId = categoryId;
+            expense.Date = new DateTime(2026, month, day);
+            expense.Note = note;
+            expense.CreatedAt = new DateTime(2026, month, day, 18, 0, 0, DateTimeKind.Utc);
+            return expense;
+        }
     }
 }
