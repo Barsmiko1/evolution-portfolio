@@ -116,5 +116,11 @@ namespace Milestone05_WebAPI.Services
             }
             return expenseRepository.Delete(id);
         }
+
+        // Totals per category for the user (the SQL GROUP BY query from Milestone 04).
+        public List<CategoryTotal> GetTotals(int userId)
+        {
+            return expenseRepository.GetTotalsByCategory(userId);
+        }
     }
 }
