@@ -19,5 +19,37 @@ namespace Milestone01_BasicConsole
             string json = JsonSerializer.Serialize(expenses, jsonOptions);
             File.WriteAllText(fileName, json);
         }
+
+        // Reads the expenses from the JSON file when the program starts.
+        static void LoadFromFile()
+        {
+            if (!File.Exists(fileName))
+            {
+                return;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(fileName);
+                List<Expense>? loaded = JsonSerializer.Deserialize<List<Expense>>(json);
+                if (loaded != null)
+                {
+                    expenses = loaded;
+                }
+            }
+            catch (JsonException)
+            {
+                Console.WriteLine("The file " + fileName + " is broken, starting with an empty list.");
+            }
+
+            // the next id is one bigger than the biggest id we have
+            foreach (Expense expense in expenses)
+            {
+                if (expense.Id >= nextId)
+                {
+                    nextId = expense.Id + 1;
+                }
+            }
+        }
     }
 }
