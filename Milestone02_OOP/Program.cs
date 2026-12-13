@@ -195,5 +195,46 @@ namespace Milestone02_OOP
             }
             Console.WriteLine("All together: " + book.GetTotal().ToString("0.00", CultureInfo.InvariantCulture) + " EUR");
         }
+
+        // Prints the menu.
+        static void ShowMenu()
+        {
+            Console.WriteLine();
+            Console.WriteLine("===== Expense Tracker (OOP) =====");
+            Console.WriteLine("1. Add expense");
+            Console.WriteLine("2. List expenses");
+            Console.WriteLine("3. Find expense");
+            Console.WriteLine("4. Edit expense");
+            Console.WriteLine("5. Delete expense");
+            Console.WriteLine("6. Show totals");
+            Console.WriteLine("0. Exit");
+            Console.Write("Choose: ");
+        }
+
+        // The program starts here.
+        static void Main(string[] args)
+        {
+            bool running = true;
+            while (running)
+            {
+                ShowMenu();
+                // when the input ends (null) we treat it like choosing 0
+                string choice = (Console.ReadLine() ?? "0").Trim();
+
+                switch (choice)
+                {
+                    case "1": AddExpense(); break;
+                    case "2": ListExpenses(); break;
+                    case "3": FindExpenses(); break;
+                    case "4": EditExpense(); break;
+                    case "5": DeleteExpense(); break;
+                    case "6": ShowTotals(); break;
+                    case "0": running = false; break;
+                    default: Console.WriteLine("Unknown choice, try again."); break;
+                }
+            }
+
+            Console.WriteLine("Bye!");
+        }
     }
 }
