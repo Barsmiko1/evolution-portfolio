@@ -26,5 +26,19 @@ namespace Milestone05_WebAPI.Controllers
             response.Username = user.Username;
             return response;
         }
+
+        // GET api/users/5 -> 200 OK with the user, or 404 Not Found.
+        [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<UserResponse> GetUser(int id)
+        {
+            User? user = userService.FindById(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            return ToResponse(user);
+        }
     }
 }
