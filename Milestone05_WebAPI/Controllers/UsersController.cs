@@ -40,5 +40,29 @@ namespace Milestone05_WebAPI.Controllers
             }
             return ToResponse(user);
         }
+
+        // POST api/users/register -> 201 Created, 400 Bad Request (broken rule) or 409 Conflict (name taken).
+        [HttpPost("register")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        public ActionResult<UserResponse> Register(RegisterRequest request)
+        {
+            if (userService.IsUsernameTaken(request.Username))
+            {
+                return Conflict("Username '" + request.Username + "' is already taken.");
+            }
+
+            try
+            {
+                User user = userService.Register(request.Username, request.Password);
+                return CreatedAtAction(nameof(GetUser), new { id = user.Id }, ToResponse(user));
+            }
+            catch (ValidationException ex)
+            {
+                ModelState.AddModelError("User", ex.Message);
+                return ValidationProblem(ModelState);
+            }
+        }
     }
 }
