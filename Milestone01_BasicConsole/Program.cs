@@ -140,5 +140,26 @@ namespace Milestone01_BasicConsole
                 PrintExpense(expenses[i]);
             }
         }
+
+        // Shows the expenses whose title or category contains the search text.
+        static void FindExpenses()
+        {
+            string search = ReadText("Search text: ").ToLower();
+            int found = 0;
+
+            foreach (Expense expense in expenses)
+            {
+                if (expense.Title.ToLower().Contains(search) || expense.Category.ToLower().Contains(search))
+                {
+                    PrintExpense(expense);
+                    found++;
+                }
+            }
+
+            if (found == 0)
+            {
+                Console.WriteLine("Nothing was found.");
+            }
+        }
     }
 }
