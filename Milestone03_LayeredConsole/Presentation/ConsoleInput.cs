@@ -69,5 +69,41 @@ namespace Milestone03_LayeredConsole.Presentation
                 Console.WriteLine("Please type the date like 2026-12-13");
             }
         }
+
+        // Asks for a password and shows * instead of the letters.
+        // If the input is not a real keyboard (for example a test file), it just reads a line.
+        public static string ReadPassword(string question)
+        {
+            Console.Write(question);
+            if (Console.IsInputRedirected)
+            {
+                return Console.ReadLine() ?? "";
+            }
+
+            string password = "";
+            while (true)
+            {
+                ConsoleKeyInfo key = Console.ReadKey(true);
+                if (key.Key == ConsoleKey.Enter)
+                {
+                    break;
+                }
+                if (key.Key == ConsoleKey.Backspace)
+                {
+                    if (password.Length > 0)
+                    {
+                        password = password.Substring(0, password.Length - 1);
+                        Console.Write("\b \b");
+                    }
+                }
+                else if (!char.IsControl(key.KeyChar))
+                {
+                    password = password + key.KeyChar;
+                    Console.Write("*");
+                }
+            }
+            Console.WriteLine();
+            return password;
+        }
     }
 }
