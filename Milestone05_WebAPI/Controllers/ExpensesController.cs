@@ -19,5 +19,24 @@ namespace Milestone05_WebAPI.Controllers
             this.expenseService = expenseService;
             this.userService = userService;
         }
+
+        // Checks that the user from the address exists.
+        private bool UserExists(int userId)
+        {
+            return userService.FindById(userId) != null;
+        }
+
+        // Turns an Expense into the DTO that is sent back.
+        private ExpenseResponse ToResponse(Expense expense)
+        {
+            ExpenseResponse response = new ExpenseResponse();
+            response.Id = expense.Id;
+            response.Title = expense.Title;
+            response.Amount = expense.Amount;
+            response.CategoryId = expense.CategoryId;
+            response.CategoryName = expenseService.GetCategoryName(expense.CategoryId);
+            response.Date = expense.Date;
+            return response;
+        }
     }
 }
