@@ -69,5 +69,25 @@ namespace Milestone03_LayeredConsole.Services
             }
             return category.Name;
         }
+
+        // Returns the expenses of the current user.
+        public List<Expense> GetMyExpenses()
+        {
+            return expenseRepository.GetByUser(GetCurrentUserId());
+        }
+
+        // Finds the current user's expenses whose title contains the text.
+        public List<Expense> FindMyExpenses(string text)
+        {
+            List<Expense> result = new List<Expense>();
+            foreach (Expense expense in GetMyExpenses())
+            {
+                if (expense.Title.ToLower().Contains(text.Trim().ToLower()))
+                {
+                    result.Add(expense);
+                }
+            }
+            return result;
+        }
     }
 }
