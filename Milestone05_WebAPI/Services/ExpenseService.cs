@@ -74,5 +74,19 @@ namespace Milestone05_WebAPI.Services
             }
             return expense;
         }
+
+        // Adds a new expense for the user.
+        public Expense AddExpense(int userId, string title, decimal amount, int categoryId, DateTime date)
+        {
+            Validate(title, amount, categoryId, date);
+
+            Expense expense = new Expense();
+            expense.UserId = userId;
+            expense.Title = title.Trim();
+            expense.Amount = amount;
+            expense.CategoryId = categoryId;
+            expense.Date = date.Date;
+            return expenseRepository.Add(expense);
+        }
     }
 }
