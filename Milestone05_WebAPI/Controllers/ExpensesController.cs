@@ -57,5 +57,19 @@ namespace Milestone05_WebAPI.Controllers
             }
             return result;
         }
+
+        // GET api/users/1/expenses/5 -> 200 OK, or 404 Not Found.
+        [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<ExpenseResponse> GetExpense(int userId, int id)
+        {
+            Expense? expense = expenseService.GetExpense(userId, id);
+            if (expense == null)
+            {
+                return NotFound();
+            }
+            return ToResponse(expense);
+        }
     }
 }
