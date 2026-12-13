@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone01_BasicConsole", "Milestone01_BasicConsole\Milestone01_BasicConsole.csproj", "{9832DF4F-2B26-4926-873E-DEF56C830C0F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone02_OOP", "Milestone02_OOP\Milestone02_OOP.csproj", "{265618FF-B243-4E8D-AB7A-23577017B97D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{9832DF4F-2B26-4926-873E-DEF56C830C0F}.Release|x64.Build.0 = Release|Any CPU
 		{9832DF4F-2B26-4926-873E-DEF56C830C0F}.Release|x86.ActiveCfg = Release|Any CPU
 		{9832DF4F-2B26-4926-873E-DEF56C830C0F}.Release|x86.Build.0 = Release|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Debug|x64.Build.0 = Debug|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Debug|x86.Build.0 = Debug|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|x64.ActiveCfg = Release|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|x64.Build.0 = Release|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|x86.ActiveCfg = Release|Any CPU
+		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
