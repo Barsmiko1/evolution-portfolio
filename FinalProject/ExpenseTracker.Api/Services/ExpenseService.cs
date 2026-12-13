@@ -57,5 +57,21 @@ namespace ExpenseTracker.Api.Services
                 throw new ValidationException("Category " + request.CategoryId + " does not exist.");
             }
         }
+
+        // Finds an expense and checks that it belongs to the user.
+        // Not found -> 404, belongs to somebody else -> 403.
+        private Expense GetOwnedExpense(int userId, int id)
+        {
+            Expense? expense = expenseRepository.GetById(id);
+            if (expense == null)
+            {
+                throw new NotFoundException("Expense " + id + " does not exist.");
+            }
+            if (expense.UserId != userId)
+            {
+                throw new ForbiddenException("Expense " + id + " belongs to another user.");
+            }
+            return expense;
+        }
     }
 }
