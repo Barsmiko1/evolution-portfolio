@@ -15,5 +15,23 @@ namespace Milestone04_Database.Repositories
         {
             this.factory = factory;
         }
+
+        // Finds a user by id.
+        public User? FindById(int id)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            return connection.QuerySingleOrDefault<User>(
+                "SELECT Id, Username, PasswordHash, PasswordSalt FROM Users WHERE Id = @Id",
+                new { Id = id });
+        }
+
+        // Finds a user by username. The column has COLLATE NOCASE, so big and small letters do not matter.
+        public User? FindByUsername(string username)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            return connection.QuerySingleOrDefault<User>(
+                "SELECT Id, Username, PasswordHash, PasswordSalt FROM Users WHERE Username = @Username",
+                new { Username = username });
+        }
     }
 }
