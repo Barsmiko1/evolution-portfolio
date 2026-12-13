@@ -14,5 +14,13 @@ namespace ExpenseTracker.Api.Repositories
         {
             this.db = db;
         }
+
+        // Finds an expense by id together with its category (Include makes a JOIN).
+        public Expense? GetById(int id)
+        {
+            return db.Expenses
+                .Include(e => e.Category)
+                .FirstOrDefault(e => e.Id == id);
+        }
     }
 }
