@@ -54,5 +54,30 @@ namespace ExpenseTracker.Api.Errors
                 default: return "Error";
             }
         }
+
+        // Called by ASP.NET Core when a request throws an exception.
+        // Returns false for other exceptions, then ASP.NET Core answers 500 Internal Server Error.
+        public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
+        {
+            int statusCode = GetStatusCode(exception);
+            if (statusCode == 0)
+            {
+                return false;
+            }
+
+            httpContext.Response.StatusCode = statusCode;
+
+            ProblemDetails problem = new ProblemDetails();
+            problem.Status = statusCode;
+            problem.Title = ReasonTitle(statusCode);
+            problem.Detail = exception.Message;
+
+            return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
+            {
+                HttpContext = httpContext,
+                ProblemDetails = problem,
+                Exception = exception
+            });
+        }
     }
 }
