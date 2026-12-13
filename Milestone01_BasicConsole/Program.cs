@@ -186,5 +186,16 @@ namespace Milestone01_BasicConsole
 
             Console.WriteLine("There is no expense with id " + id + ".");
         }
+
+        // Adds up all expenses and shows the total.
+        static void ShowTotal()
+        {
+            decimal total = 0;
+            foreach (Expense expense in expenses)
+            {
+                total = total + expense.Amount;
+            }
+            Console.WriteLine("You spent " + total.ToString("0.00", CultureInfo.InvariantCulture) + " EUR on " + expenses.Count + " expenses.");
+        }
     }
 }
