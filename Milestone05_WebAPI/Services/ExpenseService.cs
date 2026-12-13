@@ -63,5 +63,16 @@ namespace Milestone05_WebAPI.Services
             }
             return expenseRepository.Search(userId, search.Trim());
         }
+
+        // Returns one expense of the user, or null if it does not exist or belongs to somebody else.
+        public Expense? GetExpense(int userId, int id)
+        {
+            Expense? expense = expenseRepository.FindById(id);
+            if (expense == null || expense.UserId != userId)
+            {
+                return null;
+            }
+            return expense;
+        }
     }
 }
