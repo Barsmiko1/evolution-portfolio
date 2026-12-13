@@ -8,5 +8,70 @@ namespace Milestone02_OOP
     class Program
     {
         static ExpenseBook book = new ExpenseBook(new JsonFileStorage("expenses.json"));
+
+        // Asks the user for a text and repeats until the text is not empty.
+        static string ReadText(string question)
+        {
+            while (true)
+            {
+                Console.Write(question);
+                string text = (Console.ReadLine() ?? "").Trim();
+                if (text != "")
+                {
+                    return text;
+                }
+                Console.WriteLine("Please type something.");
+            }
+        }
+
+        // Asks the user for a whole number.
+        static int ReadInt(string question)
+        {
+            while (true)
+            {
+                int number;
+                if (int.TryParse(ReadText(question), out number))
+                {
+                    return number;
+                }
+                Console.WriteLine("Please type a whole number.");
+            }
+        }
+
+        // Asks the user for an amount of money. Both 2.50 and 2,50 are accepted.
+        static decimal ReadAmount(string question)
+        {
+            while (true)
+            {
+                string text = ReadText(question).Replace(',', '.');
+                decimal amount;
+                if (decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out amount))
+                {
+                    return amount;
+                }
+                Console.WriteLine("Please type a number, for example 12.50");
+            }
+        }
+
+        // Asks the user for a date like 2026-12-13. Empty answer means today.
+        static DateTime ReadDate(string question)
+        {
+            while (true)
+            {
+                Console.Write(question);
+                string text = (Console.ReadLine() ?? "").Trim();
+                if (text == "")
+                {
+                    return DateTime.Today;
+                }
+
+                DateTime date;
+                if (DateTime.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
+                {
+                    return date;
+                }
+                Console.WriteLine("Please type the date like 2026-12-13");
+            }
+        }
     }
 }
