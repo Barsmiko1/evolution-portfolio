@@ -19,5 +19,15 @@ namespace ExpenseTracker.Api.Services
             this.tokenService = tokenService;
             this.jwtSettings = jwtSettings;
         }
+
+        // Turns a User entity into the UserResponse DTO.
+        private static UserResponse ToResponse(User user)
+        {
+            UserResponse response = new UserResponse();
+            response.Id = user.Id;
+            response.Username = user.Username;
+            response.CreatedAt = user.CreatedAt;
+            return response;
+        }
     }
 }
