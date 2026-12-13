@@ -41,5 +41,16 @@ namespace ExpenseTracker.Api.Controllers
         {
             return expenseService.GetSummary(CurrentUser.GetId(User), from, to);
         }
+
+        // GET api/expenses/5 -> 200 OK, 401, 403 Forbidden (not your expense) or 404 Not Found.
+        [HttpGet("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<ExpenseResponse> GetExpense(int id)
+        {
+            return expenseService.GetExpense(CurrentUser.GetId(User), id);
+        }
     }
 }
