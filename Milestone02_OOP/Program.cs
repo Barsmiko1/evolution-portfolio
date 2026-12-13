@@ -170,5 +170,19 @@ namespace Milestone02_OOP
                 Console.WriteLine("Not changed: " + ex.Message);
             }
         }
+
+        // Deletes an expense.
+        static void DeleteExpense()
+        {
+            int id = ReadInt("Id of the expense to delete: ");
+            if (book.DeleteExpense(id))
+            {
+                Console.WriteLine("Expense deleted.");
+            }
+            else
+            {
+                Console.WriteLine("There is no expense with id " + id + ".");
+            }
+        }
     }
 }
