@@ -102,5 +102,12 @@ namespace Milestone01_BasicConsole
                 Console.WriteLine("Please type the date like 2026-12-13");
             }
         }
+
+        // Shows one expense on one line.
+        static void PrintExpense(Expense expense)
+        {
+            Console.WriteLine(expense.Id + ". " + expense.Date.ToString("yyyy-MM-dd") + "  " + expense.Title
+                + "  (" + expense.Category + ")  " + expense.Amount.ToString("0.00", CultureInfo.InvariantCulture) + " EUR");
+        }
     }
 }
