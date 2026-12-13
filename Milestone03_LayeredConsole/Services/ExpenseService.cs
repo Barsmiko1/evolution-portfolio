@@ -100,5 +100,20 @@ namespace Milestone03_LayeredConsole.Services
             }
             return expense;
         }
+
+        // Adds a new expense for the current user.
+        public Expense AddExpense(string title, decimal amount, int categoryId, DateTime date)
+        {
+            int userId = GetCurrentUserId();
+            Validate(title, amount, categoryId, date);
+
+            Expense expense = new Expense();
+            expense.UserId = userId;
+            expense.Title = title.Trim();
+            expense.Amount = amount;
+            expense.CategoryId = categoryId;
+            expense.Date = date;
+            return expenseRepository.Add(expense);
+        }
     }
 }
