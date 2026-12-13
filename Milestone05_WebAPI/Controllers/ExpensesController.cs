@@ -71,5 +71,18 @@ namespace Milestone05_WebAPI.Controllers
             }
             return ToResponse(expense);
         }
+
+        // GET api/users/1/expenses/totals -> 200 OK with the totals per category.
+        [HttpGet("totals")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<List<CategoryTotal>> GetTotals(int userId)
+        {
+            if (!UserExists(userId))
+            {
+                return NotFound("User " + userId + " does not exist.");
+            }
+            return expenseService.GetTotals(userId);
+        }
     }
 }
