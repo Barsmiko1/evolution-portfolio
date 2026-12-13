@@ -1,3 +1,4 @@
+using Milestone04_Database.Database;
 using Milestone04_Database.Presentation;
 using Milestone04_Database.Repositories;
 using Milestone04_Database.Services;
@@ -10,10 +11,14 @@ namespace Milestone04_Database
     {
         static void Main(string[] args)
         {
-            // data access layer
-            IUserRepository userRepository = new JsonUserRepository("users.json");
-            ICategoryRepository categoryRepository = new JsonCategoryRepository("categories.json");
-            IExpenseRepository expenseRepository = new JsonExpenseRepository("expenses.json");
+            // database: create the tables if they are not there yet
+            DbConnectionFactory factory = new DbConnectionFactory("expenses.db");
+            DatabaseInitializer.Initialize(factory);
+
+            // data access layer (now SQLite + Dapper instead of JSON files)
+            IUserRepository userRepository = new SqliteUserRepository(factory);
+            ICategoryRepository categoryRepository = new SqliteCategoryRepository(factory);
+            IExpenseRepository expenseRepository = new SqliteExpenseRepository(factory);
 
             // service layer
             UserService userService = new UserService(userRepository);
