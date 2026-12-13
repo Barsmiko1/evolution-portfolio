@@ -12,5 +12,12 @@ namespace Milestone01_BasicConsole
 
         // the same options are reused every time (recommended in the System.Text.Json docs)
         static JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+
+        // Writes all expenses to the JSON file.
+        static void SaveToFile()
+        {
+            string json = JsonSerializer.Serialize(expenses, jsonOptions);
+            File.WriteAllText(fileName, json);
+        }
     }
 }
