@@ -106,5 +106,15 @@ namespace Milestone05_WebAPI.Services
             expenseRepository.Update(expense);
             return expense;
         }
+
+        // Deletes an expense of the user. Returns false if it is not found.
+        public bool DeleteExpense(int userId, int id)
+        {
+            if (GetExpense(userId, id) == null)
+            {
+                return false;
+            }
+            return expenseRepository.Delete(id);
+        }
     }
 }
