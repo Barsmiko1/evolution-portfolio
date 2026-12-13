@@ -51,5 +51,20 @@ namespace Milestone01_BasicConsole
                 }
             }
         }
+
+        // Asks the user for a text and repeats until the text is not empty.
+        static string ReadText(string question)
+        {
+            while (true)
+            {
+                Console.Write(question);
+                string text = (Console.ReadLine() ?? "").Trim();
+                if (text != "")
+                {
+                    return text;
+                }
+                Console.WriteLine("Please type something.");
+            }
+        }
     }
 }
