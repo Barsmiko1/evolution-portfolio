@@ -112,5 +112,24 @@ namespace ExpenseTracker.Api.Services
         {
             return ToResponse(GetOwnedExpense(userId, id));
         }
+
+        // Creates a new expense for the user.
+        public ExpenseResponse CreateExpense(int userId, ExpenseRequest request)
+        {
+            Validate(request);
+
+            Expense expense = new Expense();
+            expense.UserId = userId;
+            expense.Title = request.Title.Trim();
+            expense.Amount = request.Amount;
+            expense.CategoryId = request.CategoryId;
+            expense.Date = request.Date!.Value.Date;
+            expense.Note = string.IsNullOrWhiteSpace(request.Note) ? null : request.Note.Trim();
+            expense.CreatedAt = DateTime.UtcNow;
+            expenseRepository.Add(expense);
+
+            // read it again, so the category name is filled
+            return ToResponse(expenseRepository.GetById(expense.Id)!);
+        }
     }
 }
