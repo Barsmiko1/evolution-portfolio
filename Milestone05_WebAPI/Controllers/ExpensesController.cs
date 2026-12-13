@@ -38,5 +38,24 @@ namespace Milestone05_WebAPI.Controllers
             response.Date = expense.Date;
             return response;
         }
+
+        // GET api/users/1/expenses?search=coffee -> 200 OK with the list, or 404 if the user does not exist.
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<List<ExpenseResponse>> GetExpenses(int userId, string? search)
+        {
+            if (!UserExists(userId))
+            {
+                return NotFound("User " + userId + " does not exist.");
+            }
+
+            List<ExpenseResponse> result = new List<ExpenseResponse>();
+            foreach (Expense expense in expenseService.GetExpenses(userId, search))
+            {
+                result.Add(ToResponse(expense));
+            }
+            return result;
+        }
     }
 }
