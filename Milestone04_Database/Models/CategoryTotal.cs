@@ -1,4 +1,4 @@
-namespace Milestone04_Database.Services
+namespace Milestone04_Database.Models
 {
     // One line of the "totals per category" report.
     public class CategoryTotal
