@@ -77,17 +77,10 @@ namespace Milestone04_Database.Services
         }
 
         // Finds the current user's expenses whose title contains the text.
+        // In Milestone 04 the database does the search (SQL LIKE).
         public List<Expense> FindMyExpenses(string text)
         {
-            List<Expense> result = new List<Expense>();
-            foreach (Expense expense in GetMyExpenses())
-            {
-                if (expense.Title.ToLower().Contains(text.Trim().ToLower()))
-                {
-                    result.Add(expense);
-                }
-            }
-            return result;
+            return expenseRepository.Search(GetCurrentUserId(), text.Trim());
         }
 
         // Returns one expense of the current user. Expenses of other users are treated as "not found".
@@ -144,26 +137,10 @@ namespace Milestone04_Database.Services
         }
 
         // Makes the "totals per category" report for the current user.
+        // In Milestone 04 the database does the counting with GROUP BY.
         public List<CategoryTotal> GetMyTotals()
         {
-            List<Expense> myExpenses = GetMyExpenses();
-            List<CategoryTotal> totals = new List<CategoryTotal>();
-
-            foreach (Category category in categoryRepository.GetAll())
-            {
-                CategoryTotal line = new CategoryTotal();
-                line.CategoryName = category.Name;
-                foreach (Expense expense in myExpenses)
-                {
-                    if (expense.CategoryId == category.Id)
-                    {
-                        line.Count++;
-                        line.Total = line.Total + expense.Amount;
-                    }
-                }
-                totals.Add(line);
-            }
-            return totals;
+            return expenseRepository.GetTotalsByCategory(GetCurrentUserId());
         }
     }
 }
