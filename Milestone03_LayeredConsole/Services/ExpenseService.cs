@@ -27,5 +27,30 @@ namespace Milestone03_LayeredConsole.Services
             }
             return userService.CurrentUser.Id;
         }
+
+        // Checks the rules for an expense. Throws ValidationException if a rule is broken.
+        private void Validate(string title, decimal amount, int categoryId, DateTime date)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                throw new ValidationException("Title can not be empty.");
+            }
+            if (title.Trim().Length > 100)
+            {
+                throw new ValidationException("Title can have at most 100 characters.");
+            }
+            if (amount <= 0 || amount > 1000000)
+            {
+                throw new ValidationException("Amount must be bigger than 0 and not bigger than 1 000 000.");
+            }
+            if (date > DateTime.Today)
+            {
+                throw new ValidationException("Date can not be in the future.");
+            }
+            if (categoryRepository.FindById(categoryId) == null)
+            {
+                throw new ValidationException("Category " + categoryId + " does not exist.");
+            }
+        }
     }
 }
