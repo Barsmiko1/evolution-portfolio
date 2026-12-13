@@ -88,5 +88,23 @@ namespace Milestone05_WebAPI.Services
             expense.Date = date.Date;
             return expenseRepository.Add(expense);
         }
+
+        // Changes an expense of the user. Returns null if it is not found.
+        public Expense? UpdateExpense(int userId, int id, string title, decimal amount, int categoryId, DateTime date)
+        {
+            Expense? expense = GetExpense(userId, id);
+            if (expense == null)
+            {
+                return null;
+            }
+            Validate(title, amount, categoryId, date);
+
+            expense.Title = title.Trim();
+            expense.Amount = amount;
+            expense.CategoryId = categoryId;
+            expense.Date = date.Date;
+            expenseRepository.Update(expense);
+            return expense;
+        }
     }
 }
