@@ -75,5 +75,17 @@ namespace ExpenseTracker.Api.Controllers
         {
             return expenseService.UpdateExpense(CurrentUser.GetId(User), id, request);
         }
+
+        // DELETE api/expenses/5 -> 204 No Content, 401, 403 or 404.
+        [HttpDelete("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult DeleteExpense(int id)
+        {
+            expenseService.DeleteExpense(CurrentUser.GetId(User), id);
+            return NoContent();
+        }
     }
 }
