@@ -110,5 +110,29 @@ namespace Milestone05_WebAPI.Controllers
                 return ValidationProblem(ModelState);
             }
         }
+
+        // PUT api/users/1/expenses/5 -> 200 OK with the changed expense, 400 Bad Request or 404 Not Found.
+        [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<ExpenseResponse> UpdateExpense(int userId, int id, ExpenseRequest request)
+        {
+            DateTime date = request.Date ?? DateTime.Today;
+            try
+            {
+                Expense? expense = expenseService.UpdateExpense(userId, id, request.Title, request.Amount, request.CategoryId, date);
+                if (expense == null)
+                {
+                    return NotFound();
+                }
+                return ToResponse(expense);
+            }
+            catch (ValidationException ex)
+            {
+                ModelState.AddModelError("Expense", ex.Message);
+                return ValidationProblem(ModelState);
+            }
+        }
     }
 }
