@@ -7,4 +7,14 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Database\schema.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Database\queries.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
