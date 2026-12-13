@@ -1,6 +1,60 @@
-@Milestone05_WebAPI_HostAddress = http://localhost:5191
+# Example requests. In Visual Studio or VS Code (REST Client) click "Send Request" above a request.
+@host = http://localhost:5191
 
-GET {{Milestone05_WebAPI_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register a user
+POST {{host}}/api/users/register
+Content-Type: application/json
 
-###
+{
+  "username": "anna",
+  "password": "secret1"
+}
+
+### Login
+POST {{host}}/api/users/login
+Content-Type: application/json
+
+{
+  "username": "anna",
+  "password": "secret1"
+}
+
+### Categories
+GET {{host}}/api/categories
+
+### Add an expense for user 1
+POST {{host}}/api/users/1/expenses
+Content-Type: application/json
+
+{
+  "title": "Lunch",
+  "amount": 8.40,
+  "categoryId": 1,
+  "date": "2026-12-10"
+}
+
+### All expenses of user 1
+GET {{host}}/api/users/1/expenses
+
+### Search
+GET {{host}}/api/users/1/expenses?search=lunch
+
+### One expense
+GET {{host}}/api/users/1/expenses/1
+
+### Change an expense
+PUT {{host}}/api/users/1/expenses/1
+Content-Type: application/json
+
+{
+  "title": "Big lunch",
+  "amount": 11.20,
+  "categoryId": 1,
+  "date": "2026-12-10"
+}
+
+### Totals per category
+GET {{host}}/api/users/1/expenses/totals
+
+### Delete an expense
+DELETE {{host}}/api/users/1/expenses/1
