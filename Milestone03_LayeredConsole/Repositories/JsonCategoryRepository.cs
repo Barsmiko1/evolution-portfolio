@@ -22,5 +22,24 @@ namespace Milestone03_LayeredConsole.Repositories
                 JsonFileHelper.SaveList(fileName, defaults);
             }
         }
+
+        // Returns all categories.
+        public List<Category> GetAll()
+        {
+            return JsonFileHelper.LoadList<Category>(fileName);
+        }
+
+        // Finds a category by id.
+        public Category? FindById(int id)
+        {
+            foreach (Category category in GetAll())
+            {
+                if (category.Id == id)
+                {
+                    return category;
+                }
+            }
+            return null;
+        }
     }
 }
