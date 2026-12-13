@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone01_BasicConsole", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone02_OOP", "Milestone02_OOP\Milestone02_OOP.csproj", "{265618FF-B243-4E8D-AB7A-23577017B97D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone03_LayeredConsole", "Milestone03_LayeredConsole\Milestone03_LayeredConsole.csproj", "{14FCE087-7E6C-4BBD-83B3-D324A7D98759}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|x64.Build.0 = Release|Any CPU
 		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|x86.ActiveCfg = Release|Any CPU
 		{265618FF-B243-4E8D-AB7A-23577017B97D}.Release|x86.Build.0 = Release|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Debug|x64.Build.0 = Debug|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Debug|x86.Build.0 = Debug|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Release|Any CPU.Build.0 = Release|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Release|x64.ActiveCfg = Release|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Release|x64.Build.0 = Release|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Release|x86.ActiveCfg = Release|Any CPU
+		{14FCE087-7E6C-4BBD-83B3-D324A7D98759}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
