@@ -109,5 +109,21 @@ namespace Milestone01_BasicConsole
             Console.WriteLine(expense.Id + ". " + expense.Date.ToString("yyyy-MM-dd") + "  " + expense.Title
                 + "  (" + expense.Category + ")  " + expense.Amount.ToString("0.00", CultureInfo.InvariantCulture) + " EUR");
         }
+
+        // Asks the user for the data of a new expense and adds it to the list.
+        static void AddExpense()
+        {
+            Expense expense = new Expense();
+            expense.Id = nextId;
+            expense.Title = ReadText("Title: ");
+            expense.Amount = ReadAmount("Amount: ");
+            expense.Category = ReadText("Category (for example Food, Transport): ");
+            expense.Date = ReadDate("Date (yyyy-MM-dd, empty = today): ");
+
+            expenses.Add(expense);
+            nextId++;
+            SaveToFile();
+            Console.WriteLine("Expense added.");
+        }
     }
 }
