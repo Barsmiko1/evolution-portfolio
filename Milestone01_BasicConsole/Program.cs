@@ -81,5 +81,26 @@ namespace Milestone01_BasicConsole
                 Console.WriteLine("Please type a number bigger than 0, for example 12.50");
             }
         }
+
+        // Asks the user for a date like 2026-12-13. Empty answer means today.
+        static DateTime ReadDate(string question)
+        {
+            while (true)
+            {
+                Console.Write(question);
+                string text = (Console.ReadLine() ?? "").Trim();
+                if (text == "")
+                {
+                    return DateTime.Today;
+                }
+
+                DateTime date;
+                if (DateTime.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
+                {
+                    return date;
+                }
+                Console.WriteLine("Please type the date like 2026-12-13");
+            }
+        }
     }
 }
