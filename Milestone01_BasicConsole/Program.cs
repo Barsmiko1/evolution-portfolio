@@ -66,5 +66,20 @@ namespace Milestone01_BasicConsole
                 Console.WriteLine("Please type something.");
             }
         }
+
+        // Asks the user for an amount of money. Both 2.50 and 2,50 are accepted.
+        static decimal ReadAmount(string question)
+        {
+            while (true)
+            {
+                string text = ReadText(question).Replace(',', '.');
+                decimal amount;
+                if (decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out amount) && amount > 0)
+                {
+                    return amount;
+                }
+                Console.WriteLine("Please type a number bigger than 0, for example 12.50");
+            }
+        }
     }
 }
