@@ -39,5 +39,16 @@ namespace ExpenseTracker.Api.Controllers
         {
             return authService.Login(request);
         }
+
+        // GET api/auth/me -> 200 OK with the logged in user, or 401 without a valid token.
+        [Authorize]
+        [HttpGet("me")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public ActionResult<UserResponse> Me()
+        {
+            int userId = CurrentUser.GetId(User);
+            return authService.GetUser(userId);
+        }
     }
 }
