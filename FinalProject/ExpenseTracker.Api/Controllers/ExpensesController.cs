@@ -31,5 +31,15 @@ namespace ExpenseTracker.Api.Controllers
         {
             return expenseService.GetExpenses(CurrentUser.GetId(User), query);
         }
+
+        // GET api/expenses/summary?from=&to= -> 200 OK with totals per category.
+        [HttpGet("summary")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public ActionResult<SummaryResponse> GetSummary(DateTime? from, DateTime? to)
+        {
+            return expenseService.GetSummary(CurrentUser.GetId(User), from, to);
+        }
     }
 }
