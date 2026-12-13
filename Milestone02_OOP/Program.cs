@@ -114,5 +114,33 @@ namespace Milestone02_OOP
                 Console.WriteLine("Not added: " + ex.Message);
             }
         }
+
+        // Shows all expenses.
+        static void ListExpenses()
+        {
+            List<Expense> all = book.GetAllExpenses();
+            if (all.Count == 0)
+            {
+                Console.WriteLine("There are no expenses yet.");
+            }
+            foreach (Expense expense in all)
+            {
+                PrintExpense(expense);
+            }
+        }
+
+        // Shows the expenses whose title contains the search text.
+        static void FindExpenses()
+        {
+            List<Expense> found = book.FindExpenses(ReadText("Search text: "));
+            if (found.Count == 0)
+            {
+                Console.WriteLine("Nothing was found.");
+            }
+            foreach (Expense expense in found)
+            {
+                PrintExpense(expense);
+            }
+        }
     }
 }
