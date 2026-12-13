@@ -73,5 +73,27 @@ namespace Milestone02_OOP
                 Console.WriteLine("Please type the date like 2026-12-13");
             }
         }
+
+        // Shows the categories and lets the user choose one.
+        static int ChooseCategory()
+        {
+            foreach (Category category in book.GetCategories())
+            {
+                Console.WriteLine("   " + category);
+            }
+            return ReadInt("Category number: ");
+        }
+
+        // Shows one expense together with the name of its category.
+        static void PrintExpense(Expense expense)
+        {
+            Category? category = book.FindCategory(expense.CategoryId);
+            string categoryName = "?";
+            if (category != null)
+            {
+                categoryName = category.Name;
+            }
+            Console.WriteLine(expense + "  (" + categoryName + ")");
+        }
     }
 }
