@@ -132,5 +132,15 @@ namespace Milestone03_LayeredConsole.Services
             expense.Date = date;
             return expenseRepository.Update(expense);
         }
+
+        // Deletes an expense of the current user. Returns false if it is not found.
+        public bool DeleteExpense(int id)
+        {
+            if (GetMyExpense(id) == null)
+            {
+                return false;
+            }
+            return expenseRepository.Delete(id);
+        }
     }
 }
