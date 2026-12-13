@@ -19,5 +19,16 @@ namespace ExpenseTracker.Api.Controllers
         {
             this.authService = authService;
         }
+
+        // POST api/auth/register -> 201 Created, 400 Bad Request or 409 Conflict.
+        [HttpPost("register")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        public ActionResult<UserResponse> Register(RegisterRequest request)
+        {
+            UserResponse user = authService.Register(request);
+            return CreatedAtAction(nameof(Me), null, user);
+        }
     }
 }
