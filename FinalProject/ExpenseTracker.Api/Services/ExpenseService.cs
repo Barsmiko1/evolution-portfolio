@@ -147,5 +147,12 @@ namespace ExpenseTracker.Api.Services
 
             return ToResponse(expenseRepository.GetById(expense.Id)!);
         }
+
+        // Deletes an expense of the user.
+        public void DeleteExpense(int userId, int id)
+        {
+            Expense expense = GetOwnedExpense(userId, id);
+            expenseRepository.Delete(expense);
+        }
     }
 }
