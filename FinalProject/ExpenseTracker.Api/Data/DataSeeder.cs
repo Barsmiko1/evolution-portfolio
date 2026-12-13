@@ -26,5 +26,16 @@ namespace ExpenseTracker.Api.Data
 
             AddSampleExpenses(db, anna, bob);
         }
+
+        // Makes a user with a hashed sample password.
+        private static User CreateUser(string username)
+        {
+            User user = new User();
+            user.Username = username;
+            user.PasswordSalt = PasswordHasher.CreateSalt();
+            user.PasswordHash = PasswordHasher.HashPassword(SamplePassword, user.PasswordSalt);
+            user.CreatedAt = new DateTime(2026, 11, 1, 9, 0, 0, DateTimeKind.Utc);
+            return user;
+        }
     }
 }
