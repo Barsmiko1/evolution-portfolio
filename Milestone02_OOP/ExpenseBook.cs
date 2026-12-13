@@ -140,5 +140,30 @@ namespace Milestone02_OOP
             Save();
             return true;
         }
+
+        // Adds up all expenses.
+        public decimal GetTotal()
+        {
+            decimal total = 0;
+            foreach (Expense expense in expenses)
+            {
+                total = total + expense.Amount;
+            }
+            return total;
+        }
+
+        // Adds up the expenses of one category.
+        public decimal GetTotalForCategory(int categoryId)
+        {
+            decimal total = 0;
+            foreach (Expense expense in expenses)
+            {
+                if (expense.CategoryId == categoryId)
+                {
+                    total = total + expense.Amount;
+                }
+            }
+            return total;
+        }
     }
 }
