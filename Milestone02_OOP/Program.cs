@@ -95,5 +95,24 @@ namespace Milestone02_OOP
             }
             Console.WriteLine(expense + "  (" + categoryName + ")");
         }
+
+        // Asks for the data and adds a new expense.
+        static void AddExpense()
+        {
+            string title = ReadText("Title: ");
+            decimal amount = ReadAmount("Amount: ");
+            int categoryId = ChooseCategory();
+            DateTime date = ReadDate("Date (yyyy-MM-dd, empty = today): ");
+
+            try
+            {
+                Expense expense = book.AddExpense(title, amount, categoryId, date);
+                Console.WriteLine("Expense " + expense.Id + " added.");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine("Not added: " + ex.Message);
+            }
+        }
     }
 }
