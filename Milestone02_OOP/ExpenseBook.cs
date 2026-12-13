@@ -41,5 +41,24 @@ namespace Milestone02_OOP
             data.NextExpenseId = nextExpenseId;
             storage.Save(data);
         }
+
+        // Returns the categories. A copy is returned so nobody can change our list.
+        public List<Category> GetCategories()
+        {
+            return new List<Category>(categories);
+        }
+
+        // Finds a category by id. Returns null if it does not exist.
+        public Category? FindCategory(int id)
+        {
+            foreach (Category category in categories)
+            {
+                if (category.Id == id)
+                {
+                    return category;
+                }
+            }
+            return null;
+        }
     }
 }
