@@ -74,5 +74,31 @@ namespace ExpenseTracker.Api.Repositories
                 .ToList();
             return result;
         }
+
+        // Totals per category for one user (aggregation: GROUP BY with COUNT and SUM).
+        public List<CategoryTotal> GetCategoryTotals(int userId, DateTime? from, DateTime? to)
+        {
+            IQueryable<Expense> query = db.Expenses.Where(e => e.UserId == userId);
+            if (from != null)
+            {
+                query = query.Where(e => e.Date >= from);
+            }
+            if (to != null)
+            {
+                query = query.Where(e => e.Date <= to);
+            }
+
+            return query
+                .GroupBy(e => new { e.CategoryId, e.Category!.Name })
+                .Select(g => new CategoryTotal
+                {
+                    CategoryId = g.Key.CategoryId,
+                    CategoryName = g.Key.Name,
+                    Count = g.Count(),
+                    Total = g.Sum(e => e.Amount)
+                })
+                .OrderByDescending(t => t.Total)
+                .ToList();
+        }
     }
 }
