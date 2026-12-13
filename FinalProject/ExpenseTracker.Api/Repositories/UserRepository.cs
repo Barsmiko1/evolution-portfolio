@@ -25,5 +25,18 @@ namespace ExpenseTracker.Api.Repositories
         {
             return db.Users.FirstOrDefault(u => u.Username == username);
         }
+
+        // Checks if the username is already used.
+        public bool UsernameExists(string username)
+        {
+            return db.Users.Any(u => u.Username == username);
+        }
+
+        // Saves a new user. After SaveChanges the user has its new Id.
+        public void Add(User user)
+        {
+            db.Users.Add(user);
+            db.SaveChanges();
+        }
     }
 }
