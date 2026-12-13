@@ -58,5 +58,21 @@ namespace Milestone03_LayeredConsole.Repositories
             JsonFileHelper.SaveList(fileName, expenses);
             return expense;
         }
+
+        // Replaces the saved expense that has the same id.
+        public bool Update(Expense expense)
+        {
+            List<Expense> expenses = JsonFileHelper.LoadList<Expense>(fileName);
+            for (int i = 0; i < expenses.Count; i++)
+            {
+                if (expenses[i].Id == expense.Id)
+                {
+                    expenses[i] = expense;
+                    JsonFileHelper.SaveList(fileName, expenses);
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }
