@@ -11,5 +11,31 @@ namespace Milestone03_LayeredConsole.Repositories
         {
             this.fileName = fileName;
         }
+
+        // Finds a user by id.
+        public User? FindById(int id)
+        {
+            foreach (User user in JsonFileHelper.LoadList<User>(fileName))
+            {
+                if (user.Id == id)
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
+
+        // Finds a user by username. Big and small letters do not matter.
+        public User? FindByUsername(string username)
+        {
+            foreach (User user in JsonFileHelper.LoadList<User>(fileName))
+            {
+                if (user.Username.ToLower() == username.ToLower())
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
     }
 }
