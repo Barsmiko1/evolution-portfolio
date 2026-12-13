@@ -14,5 +14,17 @@ namespace Milestone05_WebAPI.Services
         {
             this.userRepository = userRepository;
         }
+
+        // Finds a user by id. Returns null if the user does not exist.
+        public User? FindById(int id)
+        {
+            return userRepository.FindById(id);
+        }
+
+        // Checks if somebody already has this username.
+        public bool IsUsernameTaken(string username)
+        {
+            return userRepository.FindByUsername(username.Trim()) != null;
+        }
     }
 }
