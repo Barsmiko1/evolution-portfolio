@@ -53,5 +53,15 @@ namespace Milestone05_WebAPI.Services
             }
             return category.Name;
         }
+
+        // Returns the expenses of a user. If search is given, only titles that contain it.
+        public List<Expense> GetExpenses(int userId, string? search)
+        {
+            if (string.IsNullOrWhiteSpace(search))
+            {
+                return expenseRepository.GetByUser(userId);
+            }
+            return expenseRepository.Search(userId, search.Trim());
+        }
     }
 }
