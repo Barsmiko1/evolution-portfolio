@@ -93,5 +93,16 @@ namespace ExpenseTracker.Api.Services
             response.User = ToResponse(user);
             return response;
         }
+
+        // Returns the user with this id (used for GET /api/auth/me).
+        public UserResponse GetUser(int userId)
+        {
+            User? user = userRepository.GetById(userId);
+            if (user == null)
+            {
+                throw new NotFoundException("User " + userId + " does not exist.");
+            }
+            return ToResponse(user);
+        }
     }
 }
