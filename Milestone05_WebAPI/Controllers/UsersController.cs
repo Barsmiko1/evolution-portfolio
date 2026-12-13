@@ -17,5 +17,14 @@ namespace Milestone05_WebAPI.Controllers
         {
             this.userService = userService;
         }
+
+        // Turns a User into the DTO that is sent back (without the password hash).
+        private static UserResponse ToResponse(User user)
+        {
+            UserResponse response = new UserResponse();
+            response.Id = user.Id;
+            response.Username = user.Username;
+            return response;
+        }
     }
 }
