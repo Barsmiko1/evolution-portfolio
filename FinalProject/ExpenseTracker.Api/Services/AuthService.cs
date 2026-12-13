@@ -76,5 +76,22 @@ namespace ExpenseTracker.Api.Services
 
             return ToResponse(user);
         }
+
+        // Checks the username and password and gives back a token.
+        // The same message for a wrong username and a wrong password, so nobody can guess usernames.
+        public LoginResponse Login(LoginRequest request)
+        {
+            User? user = userRepository.GetByUsername(request.Username.Trim());
+            if (user == null || !PasswordHasher.CheckPassword(request.Password, user.PasswordSalt, user.PasswordHash))
+            {
+                throw new UnauthorizedException("Wrong username or password.");
+            }
+
+            LoginResponse response = new LoginResponse();
+            response.ExpiresAt = DateTime.UtcNow.AddMinutes(jwtSettings.ExpiresInMinutes);
+            response.Token = tokenService.CreateToken(user, response.ExpiresAt);
+            response.User = ToResponse(user);
+            return response;
+        }
     }
 }
