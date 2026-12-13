@@ -14,5 +14,31 @@ namespace ExpenseTracker.Api.Errors
         {
             this.problemDetailsService = problemDetailsService;
         }
+
+        // Chooses the status code for an exception. 0 means "not our exception".
+        private static int GetStatusCode(Exception exception)
+        {
+            if (exception is ValidationException)
+            {
+                return StatusCodes.Status400BadRequest;
+            }
+            if (exception is UnauthorizedException)
+            {
+                return StatusCodes.Status401Unauthorized;
+            }
+            if (exception is ForbiddenException)
+            {
+                return StatusCodes.Status403Forbidden;
+            }
+            if (exception is NotFoundException)
+            {
+                return StatusCodes.Status404NotFound;
+            }
+            if (exception is ConflictException)
+            {
+                return StatusCodes.Status409Conflict;
+            }
+            return 0;
+        }
     }
 }
