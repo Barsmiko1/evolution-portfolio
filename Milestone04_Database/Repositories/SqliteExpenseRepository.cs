@@ -72,5 +72,17 @@ namespace Milestone04_Database.Repositories
                 expense);
             return expense;
         }
+
+        // Changes an expense. Execute returns how many rows were changed.
+        public bool Update(Expense expense)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            int rows = connection.Execute(
+                @"UPDATE Expenses
+                  SET CategoryId = @CategoryId, Title = @Title, Amount = @Amount, Date = @Date
+                  WHERE Id = @Id",
+                expense);
+            return rows == 1;
+        }
     }
 }
