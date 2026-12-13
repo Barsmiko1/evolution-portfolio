@@ -32,5 +32,30 @@ namespace ExpenseTracker.Api.Services
             response.CreatedAt = expense.CreatedAt;
             return response;
         }
+
+        // Rules that the DTO attributes can not check.
+        private void Validate(ExpenseRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Title))
+            {
+                throw new ValidationException("Title can not be empty.");
+            }
+            if (request.Date == null)
+            {
+                throw new ValidationException("Date is required.");
+            }
+            if (request.Date.Value.Date > DateTime.Today)
+            {
+                throw new ValidationException("Date can not be in the future.");
+            }
+            if (request.Date.Value.Year < 2000)
+            {
+                throw new ValidationException("Date must be in the year 2000 or later.");
+            }
+            if (categoryRepository.GetById(request.CategoryId) == null)
+            {
+                throw new ValidationException("Category " + request.CategoryId + " does not exist.");
+            }
+        }
     }
 }
