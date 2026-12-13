@@ -84,5 +84,31 @@ namespace Milestone05_WebAPI.Controllers
             }
             return expenseService.GetTotals(userId);
         }
+
+        // POST api/users/1/expenses -> 201 Created with the new expense, 400 Bad Request or 404 Not Found.
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<ExpenseResponse> CreateExpense(int userId, ExpenseRequest request)
+        {
+            if (!UserExists(userId))
+            {
+                return NotFound("User " + userId + " does not exist.");
+            }
+
+            // [Required] already checked that Date is not empty, so DateTime.Today is never really used.
+            DateTime date = request.Date ?? DateTime.Today;
+            try
+            {
+                Expense expense = expenseService.AddExpense(userId, request.Title, request.Amount, request.CategoryId, date);
+                return CreatedAtAction(nameof(GetExpense), new { userId = userId, id = expense.Id }, ToResponse(expense));
+            }
+            catch (ValidationException ex)
+            {
+                ModelState.AddModelError("Expense", ex.Message);
+                return ValidationProblem(ModelState);
+            }
+        }
     }
 }
