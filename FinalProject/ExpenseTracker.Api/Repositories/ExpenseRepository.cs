@@ -22,5 +22,57 @@ namespace ExpenseTracker.Api.Repositories
                 .Include(e => e.Category)
                 .FirstOrDefault(e => e.Id == id);
         }
+
+        // Returns one page of the user's expenses.
+        // Every "if" adds one more WHERE condition to the SQL query.
+        public ExpensePage GetPage(int userId, string? search, int? categoryId, DateTime? from, DateTime? to,
+            string sortBy, bool descending, int page, int pageSize)
+        {
+            IQueryable<Expense> query = db.Expenses
+                .Include(e => e.Category)
+                .Where(e => e.UserId == userId);
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(e => e.Title.Contains(search) || (e.Note != null && e.Note.Contains(search)));
+            }
+            if (categoryId != null)
+            {
+                query = query.Where(e => e.CategoryId == categoryId);
+            }
+            if (from != null)
+            {
+                query = query.Where(e => e.Date >= from);
+            }
+            if (to != null)
+            {
+                query = query.Where(e => e.Date <= to);
+            }
+
+            // sorting: Id is always the last sort, so the order is unique (EF Core paging docs)
+            if (sortBy == "amount")
+            {
+                query = descending ? query.OrderByDescending(e => e.Amount).ThenByDescending(e => e.Id)
+                                   : query.OrderBy(e => e.Amount).ThenBy(e => e.Id);
+            }
+            else if (sortBy == "title")
+            {
+                query = descending ? query.OrderByDescending(e => e.Title).ThenByDescending(e => e.Id)
+                                   : query.OrderBy(e => e.Title).ThenBy(e => e.Id);
+            }
+            else
+            {
+                query = descending ? query.OrderByDescending(e => e.Date).ThenByDescending(e => e.Id)
+                                   : query.OrderBy(e => e.Date).ThenBy(e => e.Id);
+            }
+
+            ExpensePage result = new ExpensePage();
+            result.TotalCount = query.Count();
+            result.Items = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+            return result;
+        }
     }
 }
