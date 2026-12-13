@@ -63,5 +63,17 @@ namespace ExpenseTracker.Api.Controllers
             ExpenseResponse expense = expenseService.CreateExpense(CurrentUser.GetId(User), request);
             return CreatedAtAction(nameof(GetExpense), new { id = expense.Id }, expense);
         }
+
+        // PUT api/expenses/5 -> 200 OK, 400, 401, 403 or 404.
+        [HttpPut("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<ExpenseResponse> UpdateExpense(int id, ExpenseRequest request)
+        {
+            return expenseService.UpdateExpense(CurrentUser.GetId(User), id, request);
+        }
     }
 }
