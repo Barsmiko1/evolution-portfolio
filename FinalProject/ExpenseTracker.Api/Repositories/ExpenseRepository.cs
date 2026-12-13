@@ -100,5 +100,26 @@ namespace ExpenseTracker.Api.Repositories
                 .OrderByDescending(t => t.Total)
                 .ToList();
         }
+
+        // Saves a new expense (INSERT).
+        public void Add(Expense expense)
+        {
+            db.Expenses.Add(expense);
+            db.SaveChanges();
+        }
+
+        // Saves the changes of an expense (UPDATE).
+        public void Update(Expense expense)
+        {
+            db.Expenses.Update(expense);
+            db.SaveChanges();
+        }
+
+        // Deletes an expense (DELETE).
+        public void Delete(Expense expense)
+        {
+            db.Expenses.Remove(expense);
+            db.SaveChanges();
+        }
     }
 }
