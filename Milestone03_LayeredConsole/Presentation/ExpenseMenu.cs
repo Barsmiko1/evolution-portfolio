@@ -122,5 +122,18 @@ namespace Milestone03_LayeredConsole.Presentation
                 Console.WriteLine("You have no expense with id " + id + ".");
             }
         }
+
+        // Shows how much the user spent in every category.
+        private void ShowTotals()
+        {
+            decimal all = 0;
+            foreach (CategoryTotal line in expenseService.GetMyTotals())
+            {
+                Console.WriteLine(line.CategoryName + ": " + line.Count + " expenses, "
+                    + line.Total.ToString("0.00", CultureInfo.InvariantCulture) + " EUR");
+                all = all + line.Total;
+            }
+            Console.WriteLine("All together: " + all.ToString("0.00", CultureInfo.InvariantCulture) + " EUR");
+        }
     }
 }
