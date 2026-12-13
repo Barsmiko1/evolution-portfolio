@@ -47,5 +47,28 @@ namespace Milestone03_LayeredConsole.Services
             user.PasswordHash = PasswordHasher.HashPassword(password, user.PasswordSalt);
             return userRepository.Add(user);
         }
+
+        // Logs the user in. Returns false if the username or password is wrong.
+        public bool Login(string username, string password)
+        {
+            User? user = userRepository.FindByUsername(username.Trim());
+            if (user == null)
+            {
+                return false;
+            }
+            if (!PasswordHasher.CheckPassword(password, user.PasswordSalt, user.PasswordHash))
+            {
+                return false;
+            }
+
+            CurrentUser = user;
+            return true;
+        }
+
+        // Logs the current user out.
+        public void Logout()
+        {
+            CurrentUser = null;
+        }
     }
 }
