@@ -60,5 +60,20 @@ namespace Milestone02_OOP
             }
             return null;
         }
+
+        // Creates a new expense and saves it.
+        public Expense AddExpense(string title, decimal amount, int categoryId, DateTime date)
+        {
+            if (FindCategory(categoryId) == null)
+            {
+                throw new ArgumentException("Category " + categoryId + " does not exist.");
+            }
+
+            Expense expense = new Expense(nextExpenseId, title, amount, categoryId, date);
+            expenses.Add(expense);
+            nextExpenseId++;
+            Save();
+            return expense;
+        }
     }
 }
