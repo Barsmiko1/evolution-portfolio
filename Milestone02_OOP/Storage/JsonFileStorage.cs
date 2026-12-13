@@ -20,5 +20,22 @@ namespace Milestone02_OOP.Storage
             string json = JsonSerializer.Serialize(data, options);
             File.WriteAllText(fileName, json);
         }
+
+        // Reads the data from the file. If there is no file yet, empty data is returned.
+        public ExpenseData Load()
+        {
+            if (!File.Exists(fileName))
+            {
+                return new ExpenseData();
+            }
+
+            string json = File.ReadAllText(fileName);
+            ExpenseData? data = JsonSerializer.Deserialize<ExpenseData>(json, options);
+            if (data == null)
+            {
+                return new ExpenseData();
+            }
+            return data;
+        }
     }
 }
