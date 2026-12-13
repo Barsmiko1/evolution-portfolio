@@ -211,5 +211,50 @@ namespace Milestone01_BasicConsole
             Console.WriteLine("0. Exit");
             Console.Write("Choose: ");
         }
+
+        // The program starts here. It loads the file and shows the menu until the user chooses 0.
+        static void Main(string[] args)
+        {
+            LoadFromFile();
+
+            bool running = true;
+            while (running)
+            {
+                ShowMenu();
+                // when the input ends (null) we treat it like choosing 0
+                string choice = (Console.ReadLine() ?? "0").Trim();
+
+                if (choice == "1")
+                {
+                    AddExpense();
+                }
+                else if (choice == "2")
+                {
+                    ListExpenses();
+                }
+                else if (choice == "3")
+                {
+                    FindExpenses();
+                }
+                else if (choice == "4")
+                {
+                    DeleteExpense();
+                }
+                else if (choice == "5")
+                {
+                    ShowTotal();
+                }
+                else if (choice == "0")
+                {
+                    running = false;
+                }
+                else
+                {
+                    Console.WriteLine("Unknown choice, try again.");
+                }
+            }
+
+            Console.WriteLine("Bye!");
+        }
     }
 }
