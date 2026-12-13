@@ -108,5 +108,23 @@ namespace Milestone02_OOP
             }
             return result;
         }
+
+        // Changes an expense. Returns false if the expense does not exist.
+        public bool UpdateExpense(int id, string title, decimal amount, int categoryId, DateTime date)
+        {
+            Expense? expense = FindExpenseById(id);
+            if (expense == null)
+            {
+                return false;
+            }
+            if (FindCategory(categoryId) == null)
+            {
+                throw new ArgumentException("Category " + categoryId + " does not exist.");
+            }
+
+            expense.Update(title, amount, categoryId, date);
+            Save();
+            return true;
+        }
     }
 }
