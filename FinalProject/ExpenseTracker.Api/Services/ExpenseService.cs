@@ -73,5 +73,38 @@ namespace ExpenseTracker.Api.Services
             }
             return expense;
         }
+
+        // Returns one page of the user's expenses.
+        public PagedExpensesResponse GetExpenses(int userId, ExpenseQuery query)
+        {
+            string sortBy = query.SortBy.Trim().ToLower();
+            if (sortBy != "date" && sortBy != "amount" && sortBy != "title")
+            {
+                throw new ValidationException("sortBy must be date, amount or title.");
+            }
+            string direction = query.SortDirection.Trim().ToLower();
+            if (direction != "asc" && direction != "desc")
+            {
+                throw new ValidationException("sortDirection must be asc or desc.");
+            }
+            if (query.From != null && query.To != null && query.From > query.To)
+            {
+                throw new ValidationException("from must be before to.");
+            }
+
+            ExpensePage page = expenseRepository.GetPage(userId, query.Search, query.CategoryId, query.From, query.To,
+                sortBy, direction == "desc", query.Page, query.PageSize);
+
+            PagedExpensesResponse response = new PagedExpensesResponse();
+            response.Page = query.Page;
+            response.PageSize = query.PageSize;
+            response.TotalCount = page.TotalCount;
+            response.TotalPages = (page.TotalCount + query.PageSize - 1) / query.PageSize;
+            foreach (Expense expense in page.Items)
+            {
+                response.Items.Add(ToResponse(expense));
+            }
+            return response;
+        }
     }
 }
