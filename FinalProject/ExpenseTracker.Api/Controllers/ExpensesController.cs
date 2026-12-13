@@ -52,5 +52,16 @@ namespace ExpenseTracker.Api.Controllers
         {
             return expenseService.GetExpense(CurrentUser.GetId(User), id);
         }
+
+        // POST api/expenses -> 201 Created with a Location header, 400 Bad Request or 401.
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public ActionResult<ExpenseResponse> CreateExpense(ExpenseRequest request)
+        {
+            ExpenseResponse expense = expenseService.CreateExpense(CurrentUser.GetId(User), request);
+            return CreatedAtAction(nameof(GetExpense), new { id = expense.Id }, expense);
+        }
     }
 }
