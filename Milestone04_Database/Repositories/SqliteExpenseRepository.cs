@@ -84,5 +84,13 @@ namespace Milestone04_Database.Repositories
                 expense);
             return rows == 1;
         }
+
+        // Deletes an expense.
+        public bool Delete(int id)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            int rows = connection.Execute("DELETE FROM Expenses WHERE Id = @Id", new { Id = id });
+            return rows == 1;
+        }
     }
 }
