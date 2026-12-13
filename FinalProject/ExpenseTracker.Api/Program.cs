@@ -81,3 +81,15 @@ if (app.Environment.IsDevelopment())
         options.SwaggerEndpoint("/openapi/v1.json", "Expense Tracker API v1");
     });
 }
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
+app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
