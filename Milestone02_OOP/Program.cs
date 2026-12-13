@@ -142,5 +142,33 @@ namespace Milestone02_OOP
                 PrintExpense(expense);
             }
         }
+
+        // Changes an existing expense.
+        static void EditExpense()
+        {
+            int id = ReadInt("Id of the expense to edit: ");
+            Expense? expense = book.FindExpenseById(id);
+            if (expense == null)
+            {
+                Console.WriteLine("There is no expense with id " + id + ".");
+                return;
+            }
+
+            PrintExpense(expense);
+            string title = ReadText("New title: ");
+            decimal amount = ReadAmount("New amount: ");
+            int categoryId = ChooseCategory();
+            DateTime date = ReadDate("New date (yyyy-MM-dd, empty = today): ");
+
+            try
+            {
+                book.UpdateExpense(id, title, amount, categoryId, date);
+                Console.WriteLine("Expense changed.");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine("Not changed: " + ex.Message);
+            }
+        }
     }
 }
