@@ -161,5 +161,30 @@ namespace Milestone01_BasicConsole
                 Console.WriteLine("Nothing was found.");
             }
         }
+
+        // Deletes the expense with the id the user types.
+        static void DeleteExpense()
+        {
+            string text = ReadText("Id of the expense to delete: ");
+            int id;
+            if (!int.TryParse(text, out id))
+            {
+                Console.WriteLine("The id must be a whole number.");
+                return;
+            }
+
+            for (int i = 0; i < expenses.Count; i++)
+            {
+                if (expenses[i].Id == id)
+                {
+                    expenses.RemoveAt(i);
+                    SaveToFile();
+                    Console.WriteLine("Expense deleted.");
+                    return;
+                }
+            }
+
+            Console.WriteLine("There is no expense with id " + id + ".");
+        }
     }
 }
