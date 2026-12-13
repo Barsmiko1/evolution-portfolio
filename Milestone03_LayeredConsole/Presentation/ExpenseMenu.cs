@@ -89,5 +89,38 @@ namespace Milestone03_LayeredConsole.Presentation
             Expense expense = expenseService.AddExpense(title, amount, categoryId, date);
             Console.WriteLine("Expense " + expense.Id + " added.");
         }
+
+        // Asks which expense to change and the new data.
+        private void EditExpense()
+        {
+            int id = ConsoleInput.ReadInt("Id of the expense to edit: ");
+            if (expenseService.GetMyExpense(id) == null)
+            {
+                Console.WriteLine("You have no expense with id " + id + ".");
+                return;
+            }
+
+            string title = ConsoleInput.ReadText("New title: ");
+            decimal amount = ConsoleInput.ReadAmount("New amount: ");
+            int categoryId = ChooseCategory();
+            DateTime date = ConsoleInput.ReadDate("New date (yyyy-MM-dd, empty = today): ");
+
+            expenseService.UpdateExpense(id, title, amount, categoryId, date);
+            Console.WriteLine("Expense changed.");
+        }
+
+        // Asks which expense to delete.
+        private void DeleteExpense()
+        {
+            int id = ConsoleInput.ReadInt("Id of the expense to delete: ");
+            if (expenseService.DeleteExpense(id))
+            {
+                Console.WriteLine("Expense deleted.");
+            }
+            else
+            {
+                Console.WriteLine("You have no expense with id " + id + ".");
+            }
+        }
     }
 }
