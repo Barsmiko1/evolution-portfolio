@@ -20,5 +20,16 @@ namespace ExpenseTracker.Api.Controllers
         {
             this.expenseService = expenseService;
         }
+
+        // GET api/expenses?search=&categoryId=&from=&to=&sortBy=&sortDirection=&page=&pageSize=
+        // -> 200 OK with one page, 400 Bad Request for wrong query values, 401 Unauthorized.
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public ActionResult<PagedExpensesResponse> GetExpenses([FromQuery] ExpenseQuery query)
+        {
+            return expenseService.GetExpenses(CurrentUser.GetId(User), query);
+        }
     }
 }
