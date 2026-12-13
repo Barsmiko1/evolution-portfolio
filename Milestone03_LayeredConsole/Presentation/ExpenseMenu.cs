@@ -77,5 +77,17 @@ namespace Milestone03_LayeredConsole.Presentation
             }
             return ConsoleInput.ReadInt("Category number: ");
         }
+
+        // Asks for the data and adds an expense.
+        private void AddExpense()
+        {
+            string title = ConsoleInput.ReadText("Title: ");
+            decimal amount = ConsoleInput.ReadAmount("Amount: ");
+            int categoryId = ChooseCategory();
+            DateTime date = ConsoleInput.ReadDate("Date (yyyy-MM-dd, empty = today): ");
+
+            Expense expense = expenseService.AddExpense(title, amount, categoryId, date);
+            Console.WriteLine("Expense " + expense.Id + " added.");
+        }
     }
 }
