@@ -38,5 +38,11 @@ namespace Milestone02_OOP.Models
             CategoryId = categoryId;
             Date = date;
         }
+
+        // Shows the expense on one line (without the category name).
+        public override string ToString()
+        {
+            return Id + ". " + Date.ToString("yyyy-MM-dd") + "  " + Title + "  " + Amount.ToString("0.00", CultureInfo.InvariantCulture) + " EUR";
+        }
     }
 }
