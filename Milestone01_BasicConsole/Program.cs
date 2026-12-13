@@ -197,5 +197,19 @@ namespace Milestone01_BasicConsole
             }
             Console.WriteLine("You spent " + total.ToString("0.00", CultureInfo.InvariantCulture) + " EUR on " + expenses.Count + " expenses.");
         }
+
+        // Prints the menu.
+        static void ShowMenu()
+        {
+            Console.WriteLine();
+            Console.WriteLine("===== Expense Tracker =====");
+            Console.WriteLine("1. Add expense");
+            Console.WriteLine("2. List expenses");
+            Console.WriteLine("3. Find expense");
+            Console.WriteLine("4. Delete expense");
+            Console.WriteLine("5. Show total");
+            Console.WriteLine("0. Exit");
+            Console.Write("Choose: ");
+        }
     }
 }
