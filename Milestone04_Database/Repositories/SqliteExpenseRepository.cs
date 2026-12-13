@@ -35,5 +35,21 @@ namespace Milestone04_Database.Repositories
                 "SELECT " + Columns + " FROM Expenses WHERE UserId = @UserId AND Title LIKE @Pattern ORDER BY Date DESC, Id DESC",
                 new { UserId = userId, Pattern = "%" + text + "%" }).ToList();
         }
+
+        // Totals per category for one user. The database does the counting and adding.
+        // LEFT JOIN keeps categories that have no expenses (they get 0).
+        public List<CategoryTotal> GetTotalsByCategory(int userId)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            string sql = @"
+                SELECT c.Name AS CategoryName,
+                       COUNT(e.Id) AS Count,
+                       ROUND(IFNULL(SUM(CAST(e.Amount AS REAL)), 0), 2) AS Total
+                FROM Categories c
+                LEFT JOIN Expenses e ON e.CategoryId = c.Id AND e.UserId = @UserId
+                GROUP BY c.Id, c.Name
+                ORDER BY c.Id";
+            return connection.Query<CategoryTotal>(sql, new { UserId = userId }).ToList();
+        }
     }
 }
