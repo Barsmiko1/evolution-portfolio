@@ -58,5 +58,20 @@ namespace Milestone05_WebAPI.Services
             user.PasswordHash = PasswordHasher.HashPassword(password, user.PasswordSalt);
             return userRepository.Add(user);
         }
+
+        // Checks the username and password. Returns the user, or null if they are wrong.
+        public User? Login(string username, string password)
+        {
+            User? user = userRepository.FindByUsername(username.Trim());
+            if (user == null)
+            {
+                return null;
+            }
+            if (!PasswordHasher.CheckPassword(password, user.PasswordSalt, user.PasswordHash))
+            {
+                return null;
+            }
+            return user;
+        }
     }
 }
