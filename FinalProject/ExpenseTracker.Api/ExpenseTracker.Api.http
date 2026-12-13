@@ -1,6 +1,86 @@
-@ExpenseTracker.Api_HostAddress = http://localhost:5140
+# Example requests. In Visual Studio or VS Code (REST Client) click "Send Request".
+# 1. Run "Login" and copy the token from the answer into @token below.
+@host = http://localhost:5140
+@token = paste-the-token-here
 
-GET {{ExpenseTracker.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register a new user
+POST {{host}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "username": "carl",
+  "password": "Carl2026pw"
+}
+
+### Login (sample user from the seed data)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "anna",
+  "password": "Demo1234"
+}
+
+### Who am I (protected)
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Categories (public)
+GET {{host}}/api/categories
+
+### My expenses: search, filter, sort and paging
+GET {{host}}/api/expenses?search=coffee&categoryId=1&from=2026-11-01&to=2026-12-31&sortBy=amount&sortDirection=desc&page=1&pageSize=5
+Authorization: Bearer {{token}}
+
+### Report: totals per category
+GET {{host}}/api/expenses/summary?from=2026-12-01&to=2026-12-31
+Authorization: Bearer {{token}}
+
+### One expense
+GET {{host}}/api/expenses/1
+Authorization: Bearer {{token}}
+
+### Create an expense
+POST {{host}}/api/expenses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Train to Kaunas",
+  "amount": 7.50,
+  "categoryId": 2,
+  "date": "2026-12-12",
+  "note": "Weekend trip"
+}
+
+### Wrong input -> 400 Bad Request
+POST {{host}}/api/expenses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "",
+  "amount": -3,
+  "categoryId": 99
+}
+
+### Change an expense
+PUT {{host}}/api/expenses/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Groceries at Maxima",
+  "amount": 45.00,
+  "categoryId": 1,
+  "date": "2026-11-03",
+  "note": "Weekly shopping"
+}
+
+### Delete an expense -> 204 No Content
+DELETE {{host}}/api/expenses/13
+Authorization: Bearer {{token}}
+
+### Expense of another user (bob owns 14) -> 403 Forbidden when logged in as anna
+GET {{host}}/api/expenses/14
+Authorization: Bearer {{token}}
