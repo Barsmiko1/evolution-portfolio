@@ -17,5 +17,20 @@ namespace ExpenseTracker.Api.Services
             this.expenseRepository = expenseRepository;
             this.categoryRepository = categoryRepository;
         }
+
+        // Turns an Expense entity into the ExpenseResponse DTO.
+        private static ExpenseResponse ToResponse(Expense expense)
+        {
+            ExpenseResponse response = new ExpenseResponse();
+            response.Id = expense.Id;
+            response.Title = expense.Title;
+            response.Amount = expense.Amount;
+            response.Date = expense.Date;
+            response.Note = expense.Note;
+            response.CategoryId = expense.CategoryId;
+            response.CategoryName = expense.Category != null ? expense.Category.Name : "";
+            response.CreatedAt = expense.CreatedAt;
+            return response;
+        }
     }
 }
