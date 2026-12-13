@@ -32,5 +32,36 @@ namespace Milestone03_LayeredConsole.Presentation
             }
             return true;
         }
+
+        // Asks for a username and password and creates the user.
+        private void Register()
+        {
+            string username = ConsoleInput.ReadText("New username: ");
+            string password = ConsoleInput.ReadPassword("New password: ");
+            try
+            {
+                userService.Register(username, password);
+                Console.WriteLine("User created. You can log in now.");
+            }
+            catch (ValidationException ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+        }
+
+        // Asks for a username and password and logs the user in.
+        private void Login()
+        {
+            string username = ConsoleInput.ReadText("Username: ");
+            string password = ConsoleInput.ReadPassword("Password: ");
+            if (userService.Login(username, password))
+            {
+                Console.WriteLine("Welcome, " + username + "!");
+            }
+            else
+            {
+                Console.WriteLine("Wrong username or password.");
+            }
+        }
     }
 }
