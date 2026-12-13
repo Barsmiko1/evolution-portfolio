@@ -26,5 +26,14 @@ namespace Milestone04_Database.Repositories
                 "SELECT " + Columns + " FROM Expenses WHERE UserId = @UserId ORDER BY Date DESC, Id DESC",
                 new { UserId = userId }).ToList();
         }
+
+        // Finds the expenses of one user whose title contains the text.
+        public List<Expense> Search(int userId, string text)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            return connection.Query<Expense>(
+                "SELECT " + Columns + " FROM Expenses WHERE UserId = @UserId AND Title LIKE @Pattern ORDER BY Date DESC, Id DESC",
+                new { UserId = userId, Pattern = "%" + text + "%" }).ToList();
+        }
     }
 }
