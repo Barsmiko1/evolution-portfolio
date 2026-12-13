@@ -30,5 +30,14 @@ namespace ExpenseTracker.Api.Controllers
             UserResponse user = authService.Register(request);
             return CreatedAtAction(nameof(Me), null, user);
         }
+
+        // POST api/auth/login -> 200 OK with a token, or 401 Unauthorized.
+        [HttpPost("login")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public ActionResult<LoginResponse> Login(LoginRequest request)
+        {
+            return authService.Login(request);
+        }
     }
 }
