@@ -1,0 +1,24 @@
+using ExpenseTracker.Api.Dtos;
+using ExpenseTracker.Api.Security;
+using ExpenseTracker.Api.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ExpenseTracker.Api.Controllers
+{
+    // CRUD for the main entity. [Authorize] protects every endpoint here:
+    // without a valid token the answer is 401 Unauthorized.
+    // The user comes from the token, so a user can only work with their own expenses.
+    [Authorize]
+    [Route("api/expenses")]
+    [ApiController]
+    public class ExpensesController : ControllerBase
+    {
+        private readonly ExpenseService expenseService;
+
+        public ExpensesController(ExpenseService expenseService)
+        {
+            this.expenseService = expenseService;
+        }
+    }
+}
