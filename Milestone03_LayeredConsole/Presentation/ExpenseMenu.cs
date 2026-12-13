@@ -16,5 +16,41 @@ namespace Milestone03_LayeredConsole.Presentation
             this.userService = userService;
             this.expenseService = expenseService;
         }
+
+        // Shows the menu once and runs the chosen action.
+        public void Show()
+        {
+            Console.WriteLine();
+            Console.WriteLine("===== Expenses of " + userService.CurrentUser?.Username + " =====");
+            Console.WriteLine("1. Add expense");
+            Console.WriteLine("2. List my expenses");
+            Console.WriteLine("3. Find expense");
+            Console.WriteLine("4. Edit expense");
+            Console.WriteLine("5. Delete expense");
+            Console.WriteLine("6. Totals per category");
+            Console.WriteLine("9. Logout");
+            Console.Write("Choose: ");
+            // when the input ends (null) we log out
+            string choice = (Console.ReadLine() ?? "9").Trim();
+
+            try
+            {
+                switch (choice)
+                {
+                    case "1": AddExpense(); break;
+                    case "2": PrintList(expenseService.GetMyExpenses()); break;
+                    case "3": PrintList(expenseService.FindMyExpenses(ConsoleInput.ReadText("Search text: "))); break;
+                    case "4": EditExpense(); break;
+                    case "5": DeleteExpense(); break;
+                    case "6": ShowTotals(); break;
+                    case "9": userService.Logout(); Console.WriteLine("You are logged out."); break;
+                    default: Console.WriteLine("Unknown choice, try again."); break;
+                }
+            }
+            catch (ValidationException ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+        }
     }
 }
