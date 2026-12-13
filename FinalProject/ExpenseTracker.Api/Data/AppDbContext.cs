@@ -57,5 +57,15 @@ namespace ExpenseTracker.Api.Data
                 .HasForeignKey(e => e.CategoryId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // The categories never change, so they are part of the migration (HasData).
+            modelBuilder.Entity<Category>().HasData(
+                new Category { Id = 1, Name = "Food" },
+                new Category { Id = 2, Name = "Transport" },
+                new Category { Id = 3, Name = "Bills" },
+                new Category { Id = 4, Name = "Fun" },
+                new Category { Id = 5, Name = "Health" },
+                new Category { Id = 6, Name = "Other" });
+        }
     }
 }
