@@ -40,5 +40,19 @@ namespace ExpenseTracker.Api.Errors
             }
             return 0;
         }
+
+        // A short title for the status code.
+        private static string ReasonTitle(int statusCode)
+        {
+            switch (statusCode)
+            {
+                case 400: return "Bad Request";
+                case 401: return "Unauthorized";
+                case 403: return "Forbidden";
+                case 404: return "Not Found";
+                case 409: return "Conflict";
+                default: return "Error";
+            }
+        }
     }
 }
