@@ -2,6 +2,10 @@
 
 **GitHub repository:** https://github.com/Barsmiko1/evolution-portfolio
 
+> **Assignment 2 – Final Backend Project:** the final version of this project is in the
+> [`FinalProject`](FinalProject/README.md) folder (ASP.NET Core Web API, EF Core, SQL Server,
+> JWT authentication, ownership rules). Its README also explains how it evolved from the milestones below.
+
 ## Project idea
 
 **Expense Tracker** is a program that helps a person write down the money they spend.
@@ -21,6 +25,7 @@ evolution-portfolio/
 ├── Milestone03_LayeredConsole/     <- layers, users, login, owner-specific data
 ├── Milestone04_Database/           <- SQLite database with Dapper
 ├── Milestone05_WebAPI/             <- ASP.NET Core Web API with Swagger
+├── FinalProject/                   <- Assignment 2: EF Core + SQL Server + JWT (see FinalProject/README.md)
 └── README.md
 ```
 
