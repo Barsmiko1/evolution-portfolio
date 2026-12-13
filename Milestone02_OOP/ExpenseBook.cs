@@ -75,5 +75,11 @@ namespace Milestone02_OOP
             Save();
             return expense;
         }
+
+        // Returns a copy of all expenses, so nobody can change our list.
+        public List<Expense> GetAllExpenses()
+        {
+            return new List<Expense>(expenses);
+        }
     }
 }
