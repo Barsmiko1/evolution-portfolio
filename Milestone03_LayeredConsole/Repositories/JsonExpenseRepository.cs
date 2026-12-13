@@ -74,5 +74,21 @@ namespace Milestone03_LayeredConsole.Repositories
             }
             return false;
         }
+
+        // Deletes the expense with this id.
+        public bool Delete(int id)
+        {
+            List<Expense> expenses = JsonFileHelper.LoadList<Expense>(fileName);
+            for (int i = 0; i < expenses.Count; i++)
+            {
+                if (expenses[i].Id == id)
+                {
+                    expenses.RemoveAt(i);
+                    JsonFileHelper.SaveList(fileName, expenses);
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }
