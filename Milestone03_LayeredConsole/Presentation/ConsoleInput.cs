@@ -33,5 +33,41 @@ namespace Milestone03_LayeredConsole.Presentation
                 Console.WriteLine("Please type a whole number.");
             }
         }
+
+        // Asks for an amount of money. Both 2.50 and 2,50 are accepted.
+        public static decimal ReadAmount(string question)
+        {
+            while (true)
+            {
+                string text = ReadText(question).Replace(',', '.');
+                decimal amount;
+                if (decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out amount))
+                {
+                    return amount;
+                }
+                Console.WriteLine("Please type a number, for example 12.50");
+            }
+        }
+
+        // Asks for a date like 2026-12-13. Empty answer means today.
+        public static DateTime ReadDate(string question)
+        {
+            while (true)
+            {
+                Console.Write(question);
+                string text = (Console.ReadLine() ?? "").Trim();
+                if (text == "")
+                {
+                    return DateTime.Today;
+                }
+
+                DateTime date;
+                if (DateTime.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
+                {
+                    return date;
+                }
+                Console.WriteLine("Please type the date like 2026-12-13");
+            }
+        }
     }
 }
