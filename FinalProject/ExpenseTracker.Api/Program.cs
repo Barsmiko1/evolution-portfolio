@@ -64,3 +64,20 @@ builder.Services.AddOpenApi(options =>
 });
 
 var app = builder.Build();
+
+// In Development the database is created/updated when the API starts, so the demo is easy.
+// (For production the EF Core docs recommend SQL scripts or migration bundles instead.)
+if (app.Environment.IsDevelopment())
+{
+    using (IServiceScope scope = app.Services.CreateScope())
+    {
+        AppDbContext db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        db.Database.Migrate();
+    }
+
+    app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Expense Tracker API v1");
+    });
+}
