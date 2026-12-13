@@ -11,5 +11,32 @@ namespace Milestone03_LayeredConsole.Repositories
         {
             this.fileName = fileName;
         }
+
+        // Returns only the expenses of one user.
+        public List<Expense> GetByUser(int userId)
+        {
+            List<Expense> result = new List<Expense>();
+            foreach (Expense expense in JsonFileHelper.LoadList<Expense>(fileName))
+            {
+                if (expense.UserId == userId)
+                {
+                    result.Add(expense);
+                }
+            }
+            return result;
+        }
+
+        // Finds an expense by id.
+        public Expense? FindById(int id)
+        {
+            foreach (Expense expense in JsonFileHelper.LoadList<Expense>(fileName))
+            {
+                if (expense.Id == id)
+                {
+                    return expense;
+                }
+            }
+            return null;
+        }
     }
 }
