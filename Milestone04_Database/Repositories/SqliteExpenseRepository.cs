@@ -17,5 +17,14 @@ namespace Milestone04_Database.Repositories
         {
             this.factory = factory;
         }
+
+        // Returns the expenses of one user, newest first.
+        public List<Expense> GetByUser(int userId)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            return connection.Query<Expense>(
+                "SELECT " + Columns + " FROM Expenses WHERE UserId = @UserId ORDER BY Date DESC, Id DESC",
+                new { UserId = userId }).ToList();
+        }
     }
 }
