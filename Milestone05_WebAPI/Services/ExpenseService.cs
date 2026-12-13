@@ -36,5 +36,22 @@ namespace Milestone05_WebAPI.Services
                 throw new ValidationException("Category " + categoryId + " does not exist.");
             }
         }
+
+        // Returns all categories.
+        public List<Category> GetCategories()
+        {
+            return categoryRepository.GetAll();
+        }
+
+        // Returns the name of a category, or "?" if it does not exist.
+        public string GetCategoryName(int categoryId)
+        {
+            Category? category = categoryRepository.FindById(categoryId);
+            if (category == null)
+            {
+                return "?";
+            }
+            return category.Name;
+        }
     }
 }
