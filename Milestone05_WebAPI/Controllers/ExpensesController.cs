@@ -134,5 +134,18 @@ namespace Milestone05_WebAPI.Controllers
                 return ValidationProblem(ModelState);
             }
         }
+
+        // DELETE api/users/1/expenses/5 -> 204 No Content, or 404 Not Found.
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult DeleteExpense(int userId, int id)
+        {
+            if (!expenseService.DeleteExpense(userId, id))
+            {
+                return NotFound();
+            }
+            return NoContent();
+        }
     }
 }
