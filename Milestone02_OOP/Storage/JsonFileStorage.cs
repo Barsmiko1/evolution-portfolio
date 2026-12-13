@@ -13,5 +13,12 @@ namespace Milestone02_OOP.Storage
         {
             this.fileName = fileName;
         }
+
+        // Writes the data to the file.
+        public void Save(ExpenseData data)
+        {
+            string json = JsonSerializer.Serialize(data, options);
+            File.WriteAllText(fileName, json);
+        }
     }
 }
