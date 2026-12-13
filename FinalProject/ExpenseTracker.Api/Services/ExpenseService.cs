@@ -106,5 +106,11 @@ namespace ExpenseTracker.Api.Services
             }
             return response;
         }
+
+        // Returns one expense of the user.
+        public ExpenseResponse GetExpense(int userId, int id)
+        {
+            return ToResponse(GetOwnedExpense(userId, id));
+        }
     }
 }
