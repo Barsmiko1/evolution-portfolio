@@ -126,5 +126,19 @@ namespace Milestone02_OOP
             Save();
             return true;
         }
+
+        // Deletes an expense. Returns false if the expense does not exist.
+        public bool DeleteExpense(int id)
+        {
+            Expense? expense = FindExpenseById(id);
+            if (expense == null)
+            {
+                return false;
+            }
+
+            expenses.Remove(expense);
+            Save();
+            return true;
+        }
     }
 }
