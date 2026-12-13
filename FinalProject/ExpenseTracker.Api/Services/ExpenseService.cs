@@ -154,5 +154,25 @@ namespace ExpenseTracker.Api.Services
             Expense expense = GetOwnedExpense(userId, id);
             expenseRepository.Delete(expense);
         }
+
+        // Totals per category and all together (from the GROUP BY query).
+        public SummaryResponse GetSummary(int userId, DateTime? from, DateTime? to)
+        {
+            if (from != null && to != null && from > to)
+            {
+                throw new ValidationException("from must be before to.");
+            }
+
+            SummaryResponse response = new SummaryResponse();
+            response.From = from;
+            response.To = to;
+            response.Categories = expenseRepository.GetCategoryTotals(userId, from, to);
+            foreach (CategoryTotal line in response.Categories)
+            {
+                response.ExpenseCount = response.ExpenseCount + line.Count;
+                response.TotalAmount = response.TotalAmount + line.Total;
+            }
+            return response;
+        }
     }
 }
