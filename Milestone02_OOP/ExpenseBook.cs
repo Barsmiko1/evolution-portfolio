@@ -1,0 +1,35 @@
+using Milestone02_OOP.Models;
+using Milestone02_OOP.Storage;
+
+namespace Milestone02_OOP
+{
+    // ExpenseBook keeps all expenses and categories.
+    // The lists are private, so other classes must use the methods below.
+    public class ExpenseBook
+    {
+        private readonly JsonFileStorage storage;
+        private readonly List<Expense> expenses;
+        private readonly List<Category> categories;
+        private int nextExpenseId;
+
+        // Loads the data from the file. The first time it creates some default categories.
+        public ExpenseBook(JsonFileStorage storage)
+        {
+            this.storage = storage;
+            ExpenseData data = storage.Load();
+            expenses = data.Expenses;
+            categories = data.Categories;
+            nextExpenseId = data.NextExpenseId;
+
+            if (categories.Count == 0)
+            {
+                categories.Add(new Category(1, "Food"));
+                categories.Add(new Category(2, "Transport"));
+                categories.Add(new Category(3, "Bills"));
+                categories.Add(new Category(4, "Fun"));
+                categories.Add(new Category(5, "Other"));
+                Save();
+            }
+        }
+    }
+}
