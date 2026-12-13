@@ -142,5 +142,28 @@ namespace Milestone03_LayeredConsole.Services
             }
             return expenseRepository.Delete(id);
         }
+
+        // Makes the "totals per category" report for the current user.
+        public List<CategoryTotal> GetMyTotals()
+        {
+            List<Expense> myExpenses = GetMyExpenses();
+            List<CategoryTotal> totals = new List<CategoryTotal>();
+
+            foreach (Category category in categoryRepository.GetAll())
+            {
+                CategoryTotal line = new CategoryTotal();
+                line.CategoryName = category.Name;
+                foreach (Expense expense in myExpenses)
+                {
+                    if (expense.CategoryId == category.Id)
+                    {
+                        line.Count++;
+                        line.Total = line.Total + expense.Amount;
+                    }
+                }
+                totals.Add(line);
+            }
+            return totals;
+        }
     }
 }
