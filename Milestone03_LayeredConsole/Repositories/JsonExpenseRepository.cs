@@ -38,5 +38,25 @@ namespace Milestone03_LayeredConsole.Repositories
             }
             return null;
         }
+
+        // Saves a new expense and gives it the next free id.
+        public Expense Add(Expense expense)
+        {
+            List<Expense> expenses = JsonFileHelper.LoadList<Expense>(fileName);
+
+            int nextId = 1;
+            foreach (Expense existing in expenses)
+            {
+                if (existing.Id >= nextId)
+                {
+                    nextId = existing.Id + 1;
+                }
+            }
+
+            expense.Id = nextId;
+            expenses.Add(expense);
+            JsonFileHelper.SaveList(fileName, expenses);
+            return expense;
+        }
     }
 }
