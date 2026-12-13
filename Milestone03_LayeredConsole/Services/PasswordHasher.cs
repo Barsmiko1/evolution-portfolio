@@ -25,5 +25,14 @@ namespace Milestone03_LayeredConsole.Services
             byte[] hash = Rfc2898DeriveBytes.Pbkdf2(password, saltBytes, Iterations, HashAlgorithmName.SHA256, HashSize);
             return Convert.ToBase64String(hash);
         }
+
+        // Checks if the typed password gives the same hash as the saved one.
+        // FixedTimeEquals compares in the same time for every input, so it does not give hints to attackers.
+        public static bool CheckPassword(string password, string salt, string savedHash)
+        {
+            byte[] newHash = Convert.FromBase64String(HashPassword(password, salt));
+            byte[] oldHash = Convert.FromBase64String(savedHash);
+            return CryptographicOperations.FixedTimeEquals(newHash, oldHash);
+        }
     }
 }
