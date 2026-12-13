@@ -17,5 +17,11 @@ namespace Milestone02_OOP.Models
             Id = id;
             Name = name.Trim();
         }
+
+        // Shows the category like "1. Food".
+        public override string ToString()
+        {
+            return Id + ". " + Name;
+        }
     }
 }
