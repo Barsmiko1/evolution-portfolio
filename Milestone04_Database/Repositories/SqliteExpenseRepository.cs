@@ -51,5 +51,14 @@ namespace Milestone04_Database.Repositories
                 ORDER BY c.Id";
             return connection.Query<CategoryTotal>(sql, new { UserId = userId }).ToList();
         }
+
+        // Finds an expense by id.
+        public Expense? FindById(int id)
+        {
+            using SqliteConnection connection = factory.CreateConnection();
+            return connection.QuerySingleOrDefault<Expense>(
+                "SELECT " + Columns + " FROM Expenses WHERE Id = @Id",
+                new { Id = id });
+        }
     }
 }
