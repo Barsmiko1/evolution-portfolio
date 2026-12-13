@@ -184,5 +184,16 @@ namespace Milestone02_OOP
                 Console.WriteLine("There is no expense with id " + id + ".");
             }
         }
+
+        // Shows the total and the total of every category.
+        static void ShowTotals()
+        {
+            foreach (Category category in book.GetCategories())
+            {
+                decimal total = book.GetTotalForCategory(category.Id);
+                Console.WriteLine(category.Name + ": " + total.ToString("0.00", CultureInfo.InvariantCulture) + " EUR");
+            }
+            Console.WriteLine("All together: " + book.GetTotal().ToString("0.00", CultureInfo.InvariantCulture) + " EUR");
+        }
     }
 }
