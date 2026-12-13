@@ -89,5 +89,16 @@ namespace Milestone03_LayeredConsole.Services
             }
             return result;
         }
+
+        // Returns one expense of the current user. Expenses of other users are treated as "not found".
+        public Expense? GetMyExpense(int id)
+        {
+            Expense? expense = expenseRepository.FindById(id);
+            if (expense == null || expense.UserId != GetCurrentUserId())
+            {
+                return null;
+            }
+            return expense;
+        }
     }
 }
