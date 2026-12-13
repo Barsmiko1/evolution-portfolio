@@ -64,5 +64,19 @@ namespace Milestone05_WebAPI.Controllers
                 return ValidationProblem(ModelState);
             }
         }
+
+        // POST api/users/login -> 200 OK with the user, or 401 Unauthorized.
+        [HttpPost("login")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public ActionResult<UserResponse> Login(LoginRequest request)
+        {
+            User? user = userService.Login(request.Username, request.Password);
+            if (user == null)
+            {
+                return Unauthorized("Wrong username or password.");
+            }
+            return ToResponse(user);
+        }
     }
 }
